@@ -1,66 +1,305 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel 12 Authentication & Bootstrap 5 Admin System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A reusable Admin Management System built with **Laravel 12, PHP, MySQL, and Bootstrap 5**. This project provides user authentication, role-based access control, an admin dashboard, and complete user management functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Authentication
+- User Registration
+- User Login
+- User Logout
+- Forgot Password
+- Reset Password
+- Email Verification Scaffolding
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### User Management
+- View All Users
+- Create New Users
+- Edit User Details
+- Delete Users
+- Search Users by Name or Email
+- Pagination
+- Manage User Roles
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Role Management
+The system supports two types of users:
 
-## Learning Laravel
+- **Admin:** Can access the administration panel and manage users.
+- **Normal User:** Can access only the normal user dashboard.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+New public registrations receive the normal user role by default.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Admin Dashboard
+- Total Users Statistics
+- Total Administrators
+- Total Normal Users
+- Admin Navigation Sidebar
+- User Management Dashboard
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Security
+- Authentication Middleware
+- Custom Admin Middleware
+- Protected Admin Routes
+- Password Hashing
+- Form Validation
+- Prevent Admin from Deleting Their Own Account
+- Prevent Admin from Removing Their Own Administrator Role
 
-## Laravel Sponsors
+## Technologies Used
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Component | Technology |
+|---|---|
+| Backend | Laravel 12 |
+| Language | PHP 8.2+ |
+| Database | MySQL |
+| Authentication | Laravel UI |
+| Frontend | Bootstrap 5 |
+| JavaScript | Vanilla JavaScript |
+| Email | Laravel Mail |
+| Authorization | Custom Role Middleware |
+| Template Engine | Blade |
 
-### Premium Partners
+## Requirements
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- PHP 8.2 or higher
+- Composer
+- MySQL
+- Node.js and NPM
+- Git
 
-## Contributing
+## Installation and Setup
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone the Repository
 
-## Code of Conduct
+```bash
+git clone https://github.com/YOUR-USERNAME/laravel-admin.git
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Go to Project Directory
 
-## Security Vulnerabilities
+```bash
+cd laravel-admin
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Install Composer Dependencies
+
+```bash
+composer install
+```
+
+### 4. Create Environment File
+
+```bash
+copy .env.example .env
+```
+
+### 5. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Create MySQL Database
+
+Create a database named:
+
+```text
+laravel_admin
+```
+
+Update your `.env` configuration:
+
+```env
+APP_NAME="Laravel Admin"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_admin
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 7. Install Laravel UI
+
+```bash
+composer require laravel/ui:^4.6
+```
+
+Generate authentication scaffolding:
+
+```bash
+php artisan ui bootstrap --auth
+```
+
+### 8. Install Frontend Dependencies
+
+```bash
+npm install
+```
+
+The project uses Bootstrap 5 CDN for its interface.
+
+### 9. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### 10. Clear Application Cache
+
+```bash
+php artisan optimize:clear
+```
+
+### 11. Start Laravel Development Server
+
+```bash
+php artisan serve
+```
+
+Open your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Application Routes
+
+| URL | Description |
+|---|---|
+| `/register` | User Registration |
+| `/login` | User Login |
+| `/password/reset` | Forgot Password |
+| `/password/reset/{token}` | Reset Password |
+| `/logout` | User Logout |
+| `/home` | User Dashboard |
+| `/admin/dashboard` | Admin Dashboard |
+| `/admin/users` | Manage Users |
+| `/admin/users/create` | Create New User |
+| `/admin/users/{id}/edit` | Edit User |
+
+## Email Configuration
+
+Configure Gmail SMTP in your `.env` file for password recovery emails.
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-email@gmail.com
+MAIL_PASSWORD=your-google-app-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=your-email@gmail.com
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+Use a Google App Password instead of your normal Gmail password.
+
+Clear the configuration cache:
+
+```bash
+php artisan config:clear
+```
+
+## Create First Administrator
+
+Run Laravel Tinker:
+
+```bash
+php artisan tinker
+```
+
+Create an administrator account:
+
+```php
+$user = new App\Models\User();
+$user->name = 'Administrator';
+$user->email = 'admin@example.com';
+$user->password = bcrypt('Admin@12345');
+$user->role = 'admin';
+$user->save();
+```
+
+Exit Tinker:
+
+```php
+exit
+```
+
+**Security:** Change the sample administrator password immediately.
+
+## Project Structure
+
+```text
+laravel-admin/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AdminController.php
+│   │   │   ├── HomeController.php
+│   │   │   └── Admin/
+│   │   │       └── UserController.php
+│   │   └── Middleware/
+│   │       └── AdminMiddleware.php
+│   │
+│   ├── Models/
+│   │   └── User.php
+│   │
+│   └── Providers/
+│       └── AppServiceProvider.php
+│
+├── bootstrap/
+│   └── app.php
+│
+├── database/
+│   └── migrations/
+│
+├── resources/
+│   └── views/
+│       ├── layouts/
+│       ├── auth/
+│       ├── admin/
+│       │   ├── dashboard.blade.php
+│       │   └── users/
+│       └── home.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
+```
+
+## Production Security Checklist
+
+Before deploying:
+
+- Set `APP_DEBUG=false`.
+- Use HTTPS.
+- Configure working SMTP credentials.
+- Use a strong administrator password.
+- Protect administrator role changes.
+- Restrict admin access through middleware.
+- Never expose database credentials.
+- Back up the database regularly.
+
+## Author
+
+**Puran Chaudhary**
+
+B.Sc. CSIT Student | Laravel Developer
+
+- GitHub: https://github.com/PuranChaudhary
+- LinkedIn: https://www.linkedin.com/in/puran-chaudhary-9bb2b5235/
+- Location: Dang, Nepal
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is developed for learning and educational purposes.
