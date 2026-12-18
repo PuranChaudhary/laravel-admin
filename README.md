@@ -1,93 +1,108 @@
 # Laravel 12 Authentication & Bootstrap 5 Admin System
 
-A reusable Admin Management System built with **Laravel 12, PHP, MySQL, and Bootstrap 5**. This project provides user authentication, role-based access control, an admin dashboard, and complete user management functionality.
+<p align="center">
+  <img src="https://laravel.com/img/logomark.min.svg" width="100" alt="Laravel Logo">
+</p>
+
+<p align="center">
+  <strong>Laravel 12 Admin Panel with Authentication and User Management</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap">
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+</p>
+
+<p align="center">
+  A reusable Laravel application featuring authentication, role-based access control, admin dashboard, and complete user management.
+</p>
+
+---
+
+## About The Project
+
+**Laravel 12 Authentication & Bootstrap 5 Admin System** is a web-based administration system developed using Laravel 12 and MySQL.
+
+The application provides a secure authentication system with two user roles: Administrator and Normal User. Administrators can manage users, control roles, and monitor application statistics through an admin dashboard.
 
 ## Features
 
 ### Authentication
 - User Registration
-- User Login
-- User Logout
+- User Login and Logout
 - Forgot Password
 - Reset Password
 - Email Verification Scaffolding
-
-### User Management
-- View All Users
-- Create New Users
-- Edit User Details
-- Delete Users
-- Search Users by Name or Email
-- Pagination
-- Manage User Roles
-
-### Role Management
-The system supports two types of users:
-
-- **Admin:** Can access the administration panel and manage users.
-- **Normal User:** Can access only the normal user dashboard.
-
-New public registrations receive the normal user role by default.
 
 ### Admin Dashboard
 - Total Users Statistics
 - Total Administrators
 - Total Normal Users
-- Admin Navigation Sidebar
-- User Management Dashboard
+- Responsive Admin Sidebar
+- Dashboard Navigation
 
-### Security
-- Authentication Middleware
+### User Management
+- Create New Users
+- View All Users
+- Edit User Information
+- Delete Users
+- Search Users by Name or Email
+- Pagination
+- Manage User Roles
+
+### Role-Based Access Control
+- Administrator Access
+- Normal User Access
 - Custom Admin Middleware
 - Protected Admin Routes
+- Secure Role Assignment
+
+### Security
 - Password Hashing
 - Form Validation
-- Prevent Admin from Deleting Their Own Account
-- Prevent Admin from Removing Their Own Administrator Role
+- Authentication Middleware
+- Admin Route Protection
+- Prevent Self-Deletion
+- Protect Administrator Role
 
 ## Technologies Used
 
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Backend | Laravel 12 |
-| Language | PHP 8.2+ |
-| Database | MySQL |
-| Authentication | Laravel UI |
-| Frontend | Bootstrap 5 |
-| JavaScript | Vanilla JavaScript |
-| Email | Laravel Mail |
-| Authorization | Custom Role Middleware |
-| Template Engine | Blade |
+| Laravel 12 | Backend Framework |
+| PHP 8.2+ | Server-side Language |
+| MySQL | Database |
+| Laravel UI | Authentication Scaffolding |
+| Bootstrap 5 | Frontend Framework |
+| HTML5 | Markup |
+| CSS3 | Styling |
+| JavaScript | Client-side Functionality |
+| Blade | Template Engine |
+| Laravel Mail | Email Configuration |
 
-## Requirements
+## Installation
 
-- PHP 8.2 or higher
-- Composer
-- MySQL
-- Node.js and NPM
-- Git
-
-## Installation and Setup
-
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/laravel-admin.git
 ```
 
-### 2. Go to Project Directory
+### 2. Navigate to Project
 
 ```bash
 cd laravel-admin
 ```
 
-### 3. Install Composer Dependencies
+### 3. Install Dependencies
 
 ```bash
 composer install
 ```
 
-### 4. Create Environment File
+### 4. Configure Environment
 
 ```bash
 copy .env.example .env
@@ -99,22 +114,17 @@ copy .env.example .env
 php artisan key:generate
 ```
 
-### 6. Create MySQL Database
+### 6. Create Database
 
-Create a database named:
+Create a MySQL database named:
 
 ```text
 laravel_admin
 ```
 
-Update your `.env` configuration:
+Configure your `.env` file:
 
 ```env
-APP_NAME="Laravel Admin"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -129,7 +139,7 @@ DB_PASSWORD=
 composer require laravel/ui:^4.6
 ```
 
-Generate authentication scaffolding:
+Generate Bootstrap Authentication:
 
 ```bash
 php artisan ui bootstrap --auth
@@ -141,21 +151,19 @@ php artisan ui bootstrap --auth
 npm install
 ```
 
-The project uses Bootstrap 5 CDN for its interface.
-
-### 9. Run Database Migrations
+### 9. Run Migrations
 
 ```bash
 php artisan migrate
 ```
 
-### 10. Clear Application Cache
+### 10. Clear Cache
 
 ```bash
 php artisan optimize:clear
 ```
 
-### 11. Start Laravel Development Server
+### 11. Start Development Server
 
 ```bash
 php artisan serve
@@ -163,74 +171,28 @@ php artisan serve
 
 Open your browser:
 
-```text
-http://127.0.0.1:8000
-```
+**http://127.0.0.1:8000**
 
 ## Application Routes
 
-| URL | Description |
+| Route | Description |
 |---|---|
 | `/register` | User Registration |
 | `/login` | User Login |
 | `/password/reset` | Forgot Password |
 | `/password/reset/{token}` | Reset Password |
-| `/logout` | User Logout |
 | `/home` | User Dashboard |
 | `/admin/dashboard` | Admin Dashboard |
 | `/admin/users` | Manage Users |
-| `/admin/users/create` | Create New User |
+| `/admin/users/create` | Create User |
 | `/admin/users/{id}/edit` | Edit User |
 
-## Email Configuration
+## User Roles
 
-Configure Gmail SMTP in your `.env` file for password recovery emails.
-
-```env
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your-email@gmail.com
-MAIL_PASSWORD=your-google-app-password
-MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=your-email@gmail.com
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-Use a Google App Password instead of your normal Gmail password.
-
-Clear the configuration cache:
-
-```bash
-php artisan config:clear
-```
-
-## Create First Administrator
-
-Run Laravel Tinker:
-
-```bash
-php artisan tinker
-```
-
-Create an administrator account:
-
-```php
-$user = new App\Models\User();
-$user->name = 'Administrator';
-$user->email = 'admin@example.com';
-$user->password = bcrypt('Admin@12345');
-$user->role = 'admin';
-$user->save();
-```
-
-Exit Tinker:
-
-```php
-exit
-```
-
-**Security:** Change the sample administrator password immediately.
+| Role | Permissions |
+|---|---|
+| Admin | Access admin dashboard and manage users |
+| User | Access normal user dashboard |
 
 ## Project Structure
 
@@ -246,26 +208,18 @@ laravel-admin/
 │   │   │       └── UserController.php
 │   │   └── Middleware/
 │   │       └── AdminMiddleware.php
-│   │
 │   ├── Models/
-│   │   └── User.php
-│   │
 │   └── Providers/
-│       └── AppServiceProvider.php
 │
 ├── bootstrap/
-│   └── app.php
-│
+├── config/
 ├── database/
-│   └── migrations/
-│
+├── public/
 ├── resources/
 │   └── views/
-│       ├── layouts/
-│       ├── auth/
 │       ├── admin/
-│       │   ├── dashboard.blade.php
-│       │   └── users/
+│       ├── auth/
+│       ├── layouts/
 │       └── home.blade.php
 │
 ├── routes/
@@ -277,28 +231,33 @@ laravel-admin/
 └── README.md
 ```
 
-## Production Security Checklist
+## Security Configuration
 
-Before deploying:
+Before deploying this application:
 
 - Set `APP_DEBUG=false`.
-- Use HTTPS.
-- Configure working SMTP credentials.
+- Configure HTTPS.
 - Use a strong administrator password.
-- Protect administrator role changes.
-- Restrict admin access through middleware.
-- Never expose database credentials.
-- Back up the database regularly.
+- Configure SMTP credentials securely.
+- Never upload `.env` to GitHub.
+- Protect admin routes using middleware.
+- Back up your database regularly.
 
 ## Author
 
-**Puran Chaudhary**
+<p align="center">
+  <strong>Puran Chaudhary</strong><br>
+  B.Sc. CSIT Student | Laravel Developer
+</p>
 
-B.Sc. CSIT Student | Laravel Developer
+<p align="center">
+  <a href="https://github.com/PuranChaudhary">GitHub</a> •
+  <a href="https://www.linkedin.com/in/puran-chaudhary-9bb2b5235/">LinkedIn</a>
+</p>
 
-- GitHub: https://github.com/PuranChaudhary
-- LinkedIn: https://www.linkedin.com/in/puran-chaudhary-9bb2b5235/
-- Location: Dang, Nepal
+<p align="center">
+  Made with ❤️ using Laravel 12
+</p>
 
 ## License
 
