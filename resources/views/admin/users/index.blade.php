@@ -57,7 +57,8 @@
             <tbody>
                 @forelse($users as $user)
                     <tr>
-                        <td>{{ $user->id }}</td>
+                        <!-- <td>{{ $user->id }}</td> -->
+                         <td>{{$users->firstItem() + $loop->index}}</td>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
 

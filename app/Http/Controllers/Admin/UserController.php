@@ -18,7 +18,8 @@ class UserController extends Controller
                         ->orWhere('email', 'like', "%{$search}%");
                 });
             })
-            ->latest()
+            ->orderBy('created_at', 'asc')
+            ->orderBy('id', 'asc')
             ->paginate(10)
             ->withQueryString();
 
